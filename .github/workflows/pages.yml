@@ -10,7 +10,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: ['slides/**', 'kth-doc-templates', '.github/workflows/pages.yml']
+    paths: ['slides/**', 'kth-doc-templates', '.github/workflows/pages.yml', '.github/scripts/**']
   workflow_dispatch:
 
 permissions:
@@ -39,6 +39,10 @@ jobs:
           printf '%s\n' '<!DOCTYPE html><meta charset="utf-8">' \
             '<meta http-equiv="refresh" content="0; url=slides/">' \
             '<a href="slides/">Slides</a>' > _site/index.html
+
+      # Umami analytics in the published copy only; host and website ID are set in the script.
+      - name: Add analytics
+        run: python3 .github/scripts/add-umami.py _site
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
